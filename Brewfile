@@ -1,4 +1,5 @@
 # Command-line tools
+brew "draw-things-cli"
 brew "fish"
 brew "mas"
 brew "mise"
@@ -8,6 +9,7 @@ cask "antigravity"
 cask "antigravity-cli"
 cask "citrix-workspace"
 cask "claude"
+cask "draw-things"
 cask "ghostty"
 cask "orbstack"
 cask "todoist-app"
