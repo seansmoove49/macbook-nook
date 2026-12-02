@@ -4,6 +4,8 @@ brew "mas"
 brew "mise"
 
 # Applications
+cask "antigravity"
+cask "antigravity-cli"
 cask "citrix-workspace"
 cask "claude"
 cask "ghostty"
