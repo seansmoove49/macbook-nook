@@ -47,3 +47,7 @@ keybind = cmd+down=scroll_page_lines:3
 
 # cmd+enter sends ctrl+enter (Claude Code "send now") instead of toggling full screen.
 keybind = cmd+enter=csi:13;5u
+
+# cmd+c sends ctrl+c (interrupt; press twice to exit Claude Code).
+# Copying still works: copy-on-select = clipboard copies text as you select it.
+keybind = cmd+c=text:\x03
