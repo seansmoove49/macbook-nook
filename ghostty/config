@@ -41,9 +41,10 @@ background-image-position = center
 background-image-fit = contain
 background-image-opacity = 1
 
-# scroll with cmd+arrow keys (remove these two lines to restore defaults)
-keybind = cmd+up=scroll_page_lines:-3
-keybind = cmd+down=scroll_page_lines:3
+# pass cmd+up/down to the app; Claude Code scrolls with them (see ~/.claude/keybindings.json)
+# before: cmd+up=scroll_page_lines:-3, cmd+down=scroll_page_lines:3
+keybind = cmd+up=csi:1;9A
+keybind = cmd+down=csi:1;9B
 
 # cmd+enter sends ctrl+enter (Claude Code "send now") instead of toggling full screen.
 keybind = cmd+enter=csi:13;5u
