@@ -69,3 +69,7 @@ keybind = cmd+s=text:\x13
 keybind = cmd+u=text:\x15
 keybind = cmd+x=text:\x18
 keybind = cmd+y=text:\x19
+
+# cmd+shift+t opens a new pane, splitting the focused one along its longer side.
+# Replaces Ghostty's undo (reopen a closed tab or pane); cmd+z still does that.
+keybind = cmd+shift+t=new_split:auto
