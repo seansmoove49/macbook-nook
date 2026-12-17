@@ -51,3 +51,20 @@ keybind = cmd+enter=csi:13;5u
 # cmd+c sends ctrl+c (interrupt; press twice to exit Claude Code).
 # Copying still works: copy-on-select = clipboard copies text as you select it.
 keybind = cmd+c=text:\x03
+
+# cmd+letter sends ctrl+letter, so Claude Code's ctrl shortcuts also work with cmd.
+# Left alone because Ghostty or macOS needs them: cmd+d/f/h/k/m/n/q/t/v/w/z.
+# These replace Ghostty's own cmd+a (select all), cmd+e and cmd+g (search), cmd+j (scroll to selection).
+keybind = cmd+a=text:\x01
+keybind = cmd+b=text:\x02
+keybind = cmd+e=text:\x05
+keybind = cmd+g=text:\x07
+keybind = cmd+j=text:\x0a
+keybind = cmd+l=text:\x0c
+keybind = cmd+o=text:\x0f
+keybind = cmd+p=text:\x10
+keybind = cmd+r=text:\x12
+keybind = cmd+s=text:\x13
+keybind = cmd+u=text:\x15
+keybind = cmd+x=text:\x18
+keybind = cmd+y=text:\x19
