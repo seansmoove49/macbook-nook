@@ -5,12 +5,3 @@ uv = "latest"
 [tasks.bootstrap]
 description = "Install the latest stable Python through uv"
 run = "uv python install --default"
-
-[tasks.set-shell]
-description = "Make fish the login shell"
-run = """
-fish="$(brew --prefix)/bin/fish"
-grep -qxF "$fish" /etc/shells || echo "$fish" | sudo tee -a /etc/shells >/dev/null
-chsh -s "$fish"
-launchctl setenv SHELL "$fish"
-"""

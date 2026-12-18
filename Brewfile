@@ -1,6 +1,5 @@
 # Command-line tools
 brew "draw-things-cli"
-brew "fish"
 brew "mas"
 brew "mise"
 
