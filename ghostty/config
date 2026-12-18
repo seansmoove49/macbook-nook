@@ -33,12 +33,14 @@ keybind = chain=equalize_splits
 # ctrl+b twice still sends a plain ctrl+b (e.g. Claude Code's "background task").
 keybind = ctrl+b>ctrl+b=text:\x02
 
-# Idle shells: faint dotted Ghostty ghost centered in every pane (make-dotted-logos.py).
-# CLI wrappers (claude/devin/opencode/codex) draw their own logo with an opaque backing on top.
-background-image = /Users/seanw/.config/ghostty/ghostty-logo-bg.png
-background-image-position = center
-background-image-fit = contain
-background-image-opacity = 1
+# Look like Ubuntu in Windows Terminal: same colors, font, cursor and padding.
+theme = Ubuntu-WSL
+font-family = Cascadia Mono
+# Windows Terminal uses size 12; that is about 16 here.
+font-size = 16
+cursor-style = block
+window-padding-x = 8
+window-padding-y = 8
 
 # pass cmd+up/down to the app; Claude Code scrolls with them (see ~/.claude/keybindings.json)
 # before: cmd+up=scroll_page_lines:-3, cmd+down=scroll_page_lines:3

@@ -15,3 +15,6 @@ cask "orbstack"
 cask "raycast"
 cask "todoist-app"
 cask "zoom"
+
+# Fonts
+cask "font-cascadia-mono"

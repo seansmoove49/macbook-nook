@@ -1,0 +1,23 @@
+# Ubuntu-ColorScheme from Canonical's Windows Terminal profile for Ubuntu on WSL:
+# https://github.com/ubuntu/WSL/blob/main/meta/Ubuntu/generated/DistroLauncher-Appx/Terminal/Fragments/terminal.json
+background = #300a24
+foreground = #ffffff
+cursor-color = #ffffff
+selection-background = #ffffff
+selection-foreground = #300a24
+palette = 0=#1b1b1b
+palette = 1=#cc1a12
+palette = 2=#4e9a06
+palette = 3=#c4a000
+palette = 4=#3667a6
+palette = 5=#7f5985
+palette = 6=#06989a
+palette = 7=#d5d5d5
+palette = 8=#838383
+palette = 9=#f93632
+palette = 10=#8ae234
+palette = 11=#fce94f
+palette = 12=#729fcf
+palette = 13=#ad7fa8
+palette = 14=#34e2e2
+palette = 15=#eeeeec
