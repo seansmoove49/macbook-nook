@@ -1,7 +1,6 @@
 # Command-line tools
 brew "draw-things-cli"
 brew "mas"
-brew "mise"
 
 # Applications
 cask "antigravity"
