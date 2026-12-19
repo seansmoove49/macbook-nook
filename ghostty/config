@@ -1,66 +1,41 @@
-# window-decoration = false
-# New windows start in the home folder as a single pane (no auto split).
-# New tabs inherit the current pwd.
 working-directory = home
 window-inherit-working-directory = false
 tab-inherit-working-directory = true
 
-# Window size: new windows open maximized (fill the screen, not native fullscreen).
-# Previous fixed size (100x30, centered) is in config.pre-maximize.bak.
 maximize = true
 fullscreen = false
 
-# Reopen windows/splits (layout + cwd, not processes) after quitting Ghostty.
 window-save-state = never
 
-
-# Pane layouts: ctrl+b then 1-4 (splits the focused pane; use from a single-pane tab).
-# 1 = zoom the focused pane to fill the window (press again to unzoom).
 keybind = ctrl+b>1=toggle_split_zoom
-# 2 = side by side
 keybind = ctrl+b>2=new_split:right
 keybind = chain=equalize_splits
-# 3 = left | right-top / right-bottom
 keybind = ctrl+b>3=new_split:right
 keybind = chain=new_split:down
 keybind = chain=equalize_splits
-# 4 = 2x2 grid
 keybind = ctrl+b>4=new_split:right
 keybind = chain=new_split:down
 keybind = chain=goto_split:left
 keybind = chain=new_split:down
 keybind = chain=equalize_splits
-# ctrl+b twice still sends a plain ctrl+b (e.g. Claude Code's "background task").
 keybind = ctrl+b>ctrl+b=text:\x02
 
-# Look like Ubuntu in Windows Terminal: same colors, font, cursor and padding.
 theme = Ubuntu-ColorScheme
 font-family = Cascadia Mono
-# Windows Terminal uses size 12; that is about 16 here.
 font-size = 16
 cursor-style = block
-# Show bold text in the bright colors, as Windows Terminal does.
 bold-color = bright
-# Keep bold text at normal weight; Windows Terminal changes only the color.
 font-style-bold = false
 window-padding-x = 8
 window-padding-y = 8
 
-# pass cmd+up/down to the app; Claude Code scrolls with them (see ~/.claude/keybindings.json)
-# before: cmd+up=scroll_page_lines:-3, cmd+down=scroll_page_lines:3
 keybind = cmd+up=csi:1;9A
 keybind = cmd+down=csi:1;9B
 
-# cmd+enter sends ctrl+enter (Claude Code "send now") instead of toggling full screen.
 keybind = cmd+enter=csi:13;5u
 
-# cmd+c sends ctrl+c (interrupt; press twice to exit Claude Code).
-# Copying still works: copy-on-select = clipboard copies text as you select it.
 keybind = cmd+c=text:\x03
 
-# cmd+letter sends ctrl+letter, so Claude Code's ctrl shortcuts also work with cmd.
-# Left alone because Ghostty or macOS needs them: cmd+d/f/h/k/m/n/q/t/v/w/z.
-# These replace Ghostty's own cmd+a (select all), cmd+e and cmd+g (search), cmd+j (scroll to selection).
 keybind = cmd+a=text:\x01
 keybind = cmd+b=text:\x02
 keybind = cmd+e=text:\x05
@@ -75,6 +50,4 @@ keybind = cmd+u=text:\x15
 keybind = cmd+x=text:\x18
 keybind = cmd+y=text:\x19
 
-# cmd+shift+t opens a new pane, splitting the focused one along its longer side.
-# Replaces Ghostty's undo (reopen a closed tab or pane); cmd+z still does that.
 keybind = cmd+shift+t=new_split:auto

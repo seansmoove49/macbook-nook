@@ -1,8 +1,6 @@
-# Command-line tools
 brew "draw-things-cli"
 brew "mas"
 
-# Applications
 cask "antigravity"
 cask "antigravity-cli"
 cask "citrix-workspace"
@@ -16,5 +14,4 @@ cask "raycast"
 cask "todoist-app"
 cask "zoom"
 
-# Fonts
 cask "font-cascadia-mono"
