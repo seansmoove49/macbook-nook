@@ -41,6 +41,8 @@ font-size = 16
 cursor-style = block
 # Show bold text in the bright colors, as Windows Terminal does.
 bold-color = bright
+# Keep bold text at normal weight; Windows Terminal changes only the color.
+font-style-bold = false
 window-padding-x = 8
 window-padding-y = 8
 
