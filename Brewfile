@@ -13,6 +13,7 @@ cask "hammerspoon"
 cask "orbstack"
 cask "raycast"
 cask "todoist-app"
+cask "visual-studio-code"
 cask "zoom"
 
 cask "font-cascadia-mono"
