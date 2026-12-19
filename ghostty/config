@@ -34,6 +34,7 @@ keybind = cmd+down=csi:1;9B
 
 keybind = cmd+enter=csi:13;5u
 
+copy-on-select = clipboard
 keybind = cmd+c=text:\x03
 
 keybind = cmd+a=text:\x01
