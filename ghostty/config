@@ -34,7 +34,7 @@ keybind = chain=equalize_splits
 keybind = ctrl+b>ctrl+b=text:\x02
 
 # Look like Ubuntu in Windows Terminal: same colors, font, cursor and padding.
-theme = Ubuntu-WSL
+theme = Ubuntu-ColorScheme
 font-family = Cascadia Mono
 # Windows Terminal uses size 12; that is about 16 here.
 font-size = 16
