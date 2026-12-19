@@ -1,7 +1,7 @@
 # window-decoration = false
-# New windows start in ~/workspace as a single pane (no auto split).
+# New windows start in the home folder as a single pane (no auto split).
 # New tabs inherit the current pwd.
-working-directory = /Users/seanw/workspace
+working-directory = home
 window-inherit-working-directory = false
 tab-inherit-working-directory = true
 
