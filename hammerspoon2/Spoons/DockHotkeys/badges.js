@@ -1,4 +1,5 @@
 const dock = require("./dock")
+const glass = require("./glass")
 
 let canvas = null
 let layout = null
@@ -18,6 +19,16 @@ function draw(style) {
   layout = next
   if (!bar || icons.length === 0) return
 
+  if (style.glass) {
+    glass.show(icons.map((icon, i) => ({
+      n: i + 1,
+      x: icon.x + style.x,
+      y: icon.y + style.y,
+      size: style.size,
+    })))
+    return
+  }
+
   canvas = hs.canvas.create(bar)
   canvas.levelValue(hs.canvas.windowLevels.dock + 1)
   canvas.behaviorList(["canJoinAllSpaces", "stationary"])
@@ -27,6 +38,24 @@ function draw(style) {
   icons.forEach((icon, i) => {
     const x = icon.x - bar.x + style.x
     const y = icon.y - bar.y + style.y
+    if (style.symbol) {
+      canvas.appendElements([
+        {
+          type: "circle",
+          action: "fill",
+          center: { x: x + style.size / 2, y: y + style.size / 2 },
+          radius: style.size / 2 + 1.5,
+          fillColor: style.fill,
+        },
+        {
+          type: "image",
+          image: HSImage.fromSymbol(`${i + 1}.${style.symbol}`),
+          frame: { x, y, w: style.size, h: style.size },
+          imageScaling: "scaleProportionally",
+        },
+      ])
+      return
+    }
     canvas.appendElements([
       {
         type: "rectangle",
@@ -54,6 +83,7 @@ function draw(style) {
 
 function start(spoon) {
   if (timer) return
+  if (spoon.badge.glass) glass.start(spoon.badge.glassStyle)
   draw(spoon.badge)
   timer = hs.timer.doEvery(1, () => draw(spoon.badge))
 }
@@ -61,6 +91,7 @@ function start(spoon) {
 function stop() {
   if (timer) timer.stop()
   timer = null
+  glass.stop()
   clear()
 }
 

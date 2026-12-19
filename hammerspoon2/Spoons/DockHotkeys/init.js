@@ -6,6 +6,8 @@ module.exports = {
   defaultHotkeys: hotkeys.defaultHotkeys,
 
   badge: {
+    glass: true,
+    glassStyle: "auto",
     x: 7,
     y: 13,
     size: 18,
