@@ -1,5 +1,6 @@
 brew "draw-things-cli"
 brew "mas"
+brew "uv"
 
 cask "antigravity"
 cask "antigravity-cli"
