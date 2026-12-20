@@ -20,3 +20,5 @@ cask "visual-studio-code"
 cask "zoom"
 
 cask "font-cascadia-mono"
+
+mas "Paprika Recipe Manager", id: 1303222628
