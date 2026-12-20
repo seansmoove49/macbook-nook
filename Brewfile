@@ -1,5 +1,6 @@
 brew "dockutil"
 brew "draw-things-cli"
+brew "ffmpeg"
 brew "git-filter-repo"
 brew "mas"
 brew "uv"
