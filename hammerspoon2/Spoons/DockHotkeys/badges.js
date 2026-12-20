@@ -4,6 +4,10 @@ const glass = require("./glass")
 let canvas = null
 let layout = null
 let timer = null
+let restingBar = null
+let hidden = false
+let settleUntil = 0
+let nextCheck = 0
 
 function clear() {
   if (canvas) canvas.destroy()
@@ -17,6 +21,7 @@ function draw(style) {
   if (next === layout) return
   clear()
   layout = next
+  restingBar = bar
   if (!bar || icons.length === 0) return
 
   if (style.glass) {
@@ -81,16 +86,52 @@ function draw(style) {
   canvas.show()
 }
 
+function overDock() {
+  if (!restingBar) return false
+  const mouse = hs.mouse.absolutePosition()
+  const margin = 60
+  return mouse.x >= restingBar.x - margin
+    && mouse.x <= restingBar.x + restingBar.w + margin
+    && mouse.y >= restingBar.y - margin
+}
+
+function hide(style) {
+  if (hidden) return
+  hidden = true
+  if (style.glass) glass.show([])
+  if (canvas) canvas.hide()
+}
+
+function tick(style) {
+  const now = Date.now()
+  if (overDock()) {
+    hide(style)
+    settleUntil = now + 300
+    return
+  }
+  if (now < settleUntil) return
+  if (hidden) {
+    hidden = false
+    layout = null
+    nextCheck = 0
+  }
+  if (now < nextCheck) return
+  nextCheck = now + 300
+  draw(style)
+}
+
 function start(spoon) {
   if (timer) return
   if (spoon.badge.glass) glass.start(spoon.badge.glassStyle)
   draw(spoon.badge)
-  timer = hs.timer.doEvery(1, () => draw(spoon.badge))
+  timer = hs.timer.doEvery(0.1, () => tick(spoon.badge))
 }
 
 function stop() {
   if (timer) timer.stop()
   timer = null
+  hidden = false
+  restingBar = null
   glass.stop()
   clear()
 }
