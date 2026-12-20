@@ -16,27 +16,26 @@ function list() {
   return (root && root.children()[0]) || null
 }
 
+const finder = "com.apple.finder"
+
 function items(bar, limit) {
   const found = []
+  let finderItem = null
   for (const item of bar.children()) {
-    if (found.length === limit) break
     if (item.subrole !== "AXApplicationDockItem") continue
-    if (item.title === "Finder") continue
-    found.push(item)
+    if (item.title === "Finder") {
+      finderItem = item
+    } else if (found.length < limit - 1) {
+      found.push(item)
+    }
   }
-  return found
+  return finderItem ? found.concat([finderItem]) : found
 }
 
 function apps(limit) {
-  const ids = pinned().slice(0, limit)
-  if (ids.length === limit) return ids
-  const bar = list()
-  if (!bar) return ids
-  for (const item of items(bar, limit).slice(ids.length)) {
-    const app = hs.application.matchingName(item.title)
-    ids.push(app && app.bundleID)
-  }
-  return ids
+  const ids = pinned().slice(0, limit - 1)
+  while (ids.length < limit - 1) ids.push(null)
+  return ids.concat([finder])
 }
 
 function icons(limit) {
