@@ -11,7 +11,7 @@ function nextWindow(app) {
 }
 
 function toggle(position) {
-  const id = dock.apps()[position - 1]
+  const id = dock.apps(10)[position - 1]
   if (!id) return
 
   const front = hs.application.frontmost()
@@ -30,9 +30,9 @@ function toggle(position) {
 
 const bindings = {}
 const defaultHotkeys = {}
-for (let position = 1; position <= 9; position++) {
+for (let position = 1; position <= 10; position++) {
   bindings["app" + position] = () => toggle(position)
-  defaultHotkeys["app" + position] = [["cmd"], String(position)]
+  defaultHotkeys["app" + position] = [["cmd"], String(position % 10)]
 }
 
 module.exports = { bindings, defaultHotkeys }

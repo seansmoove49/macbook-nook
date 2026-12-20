@@ -16,7 +16,7 @@ function clear() {
 }
 
 function draw(style) {
-  const { bar, icons } = dock.icons(9)
+  const { bar, icons } = dock.icons(10)
   const next = JSON.stringify({ bar, icons, style })
   if (next === layout) return
   clear()
@@ -26,7 +26,7 @@ function draw(style) {
 
   if (style.glass) {
     glass.show(icons.map((icon, i) => ({
-      n: i + 1,
+      n: (i + 1) % 10,
       x: icon.x + style.x,
       y: icon.y + style.y,
       size: style.size,
@@ -73,7 +73,7 @@ function draw(style) {
       },
       {
         type: "text",
-        text: String(i + 1),
+        text: String((i + 1) % 10),
         frame: { x, y: y + style.textY, w: style.size, h: style.size },
         textSize: style.textSize,
         textColor: style.text,

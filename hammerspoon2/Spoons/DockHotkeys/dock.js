@@ -1,4 +1,4 @@
-function apps() {
+function pinned() {
   const dock = hs.plist.fromFile(hs.fs.homeDirectory() + "/Library/Preferences/com.apple.dock.plist")
   const tiles = (dock && dock["persistent-apps"]) || []
   return tiles
@@ -10,21 +10,42 @@ function plainRect(rect) {
   return rect && { x: rect.x, y: rect.y, w: rect.w, h: rect.h }
 }
 
-function icons(limit) {
+function list() {
   const dock = hs.application.matchingBundleID("com.apple.dock")
   const root = dock && hs.ax.applicationElement(dock)
-  const list = root && root.children()[0]
-  if (!list) return { bar: null, icons: [] }
+  return (root && root.children()[0]) || null
+}
 
-  const count = Math.min(limit, apps().length)
+function items(bar, limit) {
   const found = []
-  for (const item of list.children()) {
-    if (found.length === count) break
+  for (const item of bar.children()) {
+    if (found.length === limit) break
     if (item.subrole !== "AXApplicationDockItem") continue
     if (item.title === "Finder") continue
-    found.push(plainRect(item.frame))
+    found.push(item)
   }
-  return { bar: plainRect(list.frame), icons: found }
+  return found
+}
+
+function apps(limit) {
+  const ids = pinned().slice(0, limit)
+  if (ids.length === limit) return ids
+  const bar = list()
+  if (!bar) return ids
+  for (const item of items(bar, limit).slice(ids.length)) {
+    const app = hs.application.matchingName(item.title)
+    ids.push(app && app.bundleID)
+  }
+  return ids
+}
+
+function icons(limit) {
+  const bar = list()
+  if (!bar) return { bar: null, icons: [] }
+  return {
+    bar: plainRect(bar.frame),
+    icons: items(bar, limit).map((item) => plainRect(item.frame)),
+  }
 }
 
 module.exports = { apps, icons }
