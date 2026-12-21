@@ -1,3 +1,4 @@
+brew "agent-browser"
 brew "dockutil"
 brew "draw-things-cli"
 brew "ffmpeg"
