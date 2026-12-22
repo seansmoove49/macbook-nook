@@ -3,7 +3,6 @@ brew "dockutil"
 brew "draw-things-cli"
 brew "ffmpeg"
 brew "git-filter-repo"
-brew "glab"
 brew "mas"
 brew "uv"
 
