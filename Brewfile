@@ -8,6 +8,7 @@ brew "uv"
 
 # Apps
 cask "discord"
+cask "firefox"
 cask "ghostty"
 cask "google-chrome"
 cask "hammerspoon/tap/hammerspoon2"
