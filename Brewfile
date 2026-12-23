@@ -1,3 +1,4 @@
+# Command-line tools
 brew "agent-browser"
 brew "dockutil"
 brew "ffmpeg"
@@ -5,6 +6,7 @@ brew "git-filter-repo"
 brew "mas"
 brew "uv"
 
+# Apps
 cask "discord"
 cask "ghostty"
 cask "google-chrome"
@@ -15,6 +17,8 @@ cask "stremio"
 cask "todoist-app"
 cask "visual-studio-code"
 
+# Fonts
 cask "font-cascadia-mono"
 
+# App Store
 mas "Paprika Recipe Manager", id: 1303222628
