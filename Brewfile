@@ -5,6 +5,7 @@ brew "ffmpeg"
 brew "git-filter-repo"
 brew "mas"
 brew "uv"
+uv "pymobiledevice3"
 
 # Apps
 cask "discord"
