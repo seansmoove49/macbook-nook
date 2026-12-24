@@ -47,4 +47,21 @@ function icons(limit) {
   }
 }
 
-module.exports = { apps, icons }
+function open() {
+  const bar = list()
+  if (!bar) return []
+  const byName = {}
+  for (const app of hs.application.runningApplications()) {
+    if (app.kind !== "standard" || !app.bundleID) continue
+    if (app.bundleID === finder && app.visibleWindows.length === 0) continue
+    const file = (app.bundlePath || "").split("/").filter((part) => part).pop() || ""
+    byName[app.name] = byName[app.name] || app.bundleID
+    byName[file.replace(/\.app$/, "")] = app.bundleID
+  }
+  return bar.children()
+    .filter((item) => item.subrole === "AXApplicationDockItem")
+    .map((item) => byName[item.title])
+    .filter((id) => id)
+}
+
+module.exports = { apps, icons, open }

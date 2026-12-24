@@ -28,8 +28,23 @@ function toggle(position) {
   }
 }
 
-const bindings = {}
-const defaultHotkeys = {}
+function cycle(step) {
+  const ids = dock.open()
+  if (ids.length === 0) return
+  const front = hs.application.frontmost()
+  const index = front ? ids.indexOf(front.bundleID) : -1
+  const next = index < 0 ? (step > 0 ? 0 : ids.length - 1) : (index + step + ids.length) % ids.length
+  hs.application.launchOrFocus(ids[next])
+}
+
+const bindings = {
+  previousApp: () => cycle(-1),
+  nextApp: () => cycle(1),
+}
+const defaultHotkeys = {
+  previousApp: [["cmd"], "left"],
+  nextApp: [["cmd"], "right"],
+}
 for (let position = 1; position <= 10; position++) {
   bindings["app" + position] = () => toggle(position)
   defaultHotkeys["app" + position] = [["cmd"], String(position % 10)]
