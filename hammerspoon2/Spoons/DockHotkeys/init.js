@@ -11,6 +11,8 @@ module.exports = {
     x: 7,
     y: 13,
     size: 18,
+    minSize: 17,
+    iconWidth: 68,
     textSize: 12,
     textY: 1.5,
     fill: { white: 0.22, alpha: 0.95 },

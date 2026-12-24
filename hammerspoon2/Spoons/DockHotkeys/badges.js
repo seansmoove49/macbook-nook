@@ -15,8 +15,23 @@ function clear() {
   layout = null
 }
 
-function draw(style) {
+function fit(style, icons) {
+  if (icons.length === 0) return style
+  const scale = Math.max(...icons.map((icon) => icon.w)) / style.iconWidth
+  const size = Math.max(style.minSize, style.size * scale)
+  return {
+    ...style,
+    x: style.x * scale,
+    y: style.y * scale,
+    size,
+    textSize: style.textSize * size / style.size,
+    textY: style.textY * size / style.size,
+  }
+}
+
+function draw(base) {
   const { bar, icons } = dock.icons(10)
+  const style = fit(base, icons)
   const next = JSON.stringify({ bar, icons, style })
   if (next === layout) return
   clear()
