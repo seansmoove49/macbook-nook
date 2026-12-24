@@ -8,6 +8,7 @@ brew "uv"
 uv "pymobiledevice3"
 
 # Apps
+cask "claude"
 cask "discord"
 cask "firefox"
 cask "ghostty"
