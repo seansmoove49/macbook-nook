@@ -25,4 +25,5 @@ cask "visual-studio-code"
 cask "font-cascadia-mono"
 
 # App Store
+mas "Amazon Kindle", id: 302584613
 mas "Paprika Recipe Manager", id: 1303222628
