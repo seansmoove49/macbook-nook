@@ -32,9 +32,9 @@ function cycle(step) {
   const ids = dock.open()
   if (ids.length === 0) return
   const front = hs.application.frontmost()
-  const index = front ? ids.indexOf(front.bundleID) : -1
-  const next = index < 0 ? (step > 0 ? 0 : ids.length - 1) : (index + step + ids.length) % ids.length
-  hs.application.launchOrFocus(ids[next])
+  let index = front ? ids.indexOf(front.bundleID) : -1
+  if (index < 0 && step < 0) index = 0
+  hs.application.launchOrFocus(ids[(index + step + ids.length) % ids.length])
 }
 
 const bindings = {

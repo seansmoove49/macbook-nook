@@ -47,21 +47,26 @@ function icons(limit) {
   }
 }
 
+function fileName(app) {
+  const match = (app.bundlePath || "").match(/([^/]+)\.app\/?$/)
+  return match && match[1]
+}
+
+function cyclable(app) {
+  if (app.kind !== "standard" || !app.bundleID) return false
+  return app.bundleID !== finder || app.visibleWindows.length > 0
+}
+
 function open() {
   const bar = list()
   if (!bar) return []
-  const byName = {}
-  for (const app of hs.application.runningApplications()) {
-    if (app.kind !== "standard" || !app.bundleID) continue
-    if (app.bundleID === finder && app.visibleWindows.length === 0) continue
-    const file = (app.bundlePath || "").split("/").filter((part) => part).pop() || ""
-    byName[app.name] = byName[app.name] || app.bundleID
-    byName[file.replace(/\.app$/, "")] = app.bundleID
-  }
+  const running = hs.application.runningApplications().filter(cyclable)
   return bar.children()
     .filter((item) => item.subrole === "AXApplicationDockItem")
-    .map((item) => byName[item.title])
-    .filter((id) => id)
+    .map((item) => running.find((app) => fileName(app) === item.title)
+      || running.find((app) => app.name === item.title))
+    .filter((app) => app)
+    .map((app) => app.bundleID)
 }
 
 module.exports = { apps, icons, open }

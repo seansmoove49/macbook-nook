@@ -1,5 +1,6 @@
 const source = __dirname + "/glass.swift"
-const binary = __dirname + "/glass-helper"
+const cache = hs.fs.homeDirectory() + "/Library/Caches/DockHotkeys"
+const binary = cache + "/glass-helper"
 
 let task = null
 let starting = false
@@ -24,6 +25,7 @@ function start(style) {
   mode = style || "auto"
   starting = true
   if (!stale()) return launch()
+  hs.fs.mkdir(cache)
   hs.task.runAsync("/usr/bin/swiftc", ["-O", source, "-o", binary]).then((result) => {
     if (result.exitCode !== 0) {
       starting = false
