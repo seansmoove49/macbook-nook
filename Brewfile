@@ -18,6 +18,7 @@ cask "hammerspoon/tap/hammerspoon2"
 cask "paseo"
 cask "spotify"
 cask "stremio"
+cask "tailscale-app"
 cask "todoist-app"
 cask "visual-studio-code"
 
