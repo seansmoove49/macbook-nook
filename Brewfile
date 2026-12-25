@@ -8,6 +8,7 @@ brew "uv"
 uv "pymobiledevice3"
 
 # Apps
+cask "bitwarden"
 cask "calibre"
 cask "claude"
 cask "discord"
