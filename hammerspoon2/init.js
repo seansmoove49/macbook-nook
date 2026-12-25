@@ -16,3 +16,5 @@ dock.bindHotkeys({
 })
 
 dock.start()
+
+require("./firefox-tabs").start()
