@@ -16,6 +16,9 @@ defaults write com.caldis.Mos reverseHorizontal -bool true
 defaults write com.caldis.Mos step -float 33.6
 defaults write com.caldis.Mos speed -float 2.7
 defaults write com.caldis.Mos duration -float 4.35
+defaults write com.caldis.Mos updateCheckOnAppStart -bool true
+defaults write com.caldis.Mos SUEnableAutomaticChecks -bool true
+defaults write com.caldis.Mos SUAutomaticallyUpdate -bool true
 
 keyboard() {
   printf '{"type":"keyboard","code":%s}' "$1"
